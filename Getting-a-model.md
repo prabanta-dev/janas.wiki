@@ -1,4 +1,4 @@
-**The short way: `janas-get`.** One command downloads a model already converted, from the project's own repositories on Hugging Face ([prabanta-dev](https://huggingface.co/prabanta-dev)), with its prediction file (an MTP block, Gemma 4's assistant, or for Qwen3-4B the small Qwen3-0.6B that guesses its tokens), which the chat then finds by itself, and checks the SHA-256 of every file against [MODELS.md](https://github.com/prabanta-dev/janas/blob/main/MODELS.md). The models go to `~/.local/share/janas/models`, or wherever `JANAS_MODELS` or `--dir` says:
+**The short way: `janas-get`.** One command downloads a model already converted, from the project's own repositories on Hugging Face ([prabanta-dev](https://huggingface.co/prabanta-dev)), with its prediction file (an MTP block, Gemma 4's assistant, or for Qwen3-4B the small Qwen3-0.6B that guesses its tokens), which the chat then finds by itself, and checks the SHA-256 of every file against [MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.10.12/MODELS.md). The models go to `~/.local/share/janas/models`, or wherever `JANAS_MODELS` or `--dir` says:
 
 ```sh
 bin/x86_64-linux/janas-get list                  # the models it knows
@@ -19,7 +19,7 @@ Janas-LLM reads its own format, `.jns`, converted from a **Q4_K_M** GGUF (Q3_K, 
 | **Qwen3-30B-A3B** | [Qwen](https://huggingface.co/Qwen/Qwen3-30B-A3B-GGUF) | 18.6 GB | 18.6 GB | 16 GB |
 | **Qwen3-30B-A3B with an importance matrix** (`qwen3-30b-a3b-imatrix`) — bartowski's Q4_K_M: the nearest to Qwen's own Q8_0 of the three here (400 tokens: code 388, Italian 367, against 376 and 335 for the Q4_K_M above), 8-10% slower held in memory: it keeps more matrices in Q6_K | [bartowski](https://huggingface.co/bartowski/Qwen_Qwen3-30B-A3B-GGUF) | 18.6 GB | 18.6 GB | 16 GB |
 | **Qwen3-30B-A3B in three bits** (`qwen3-30b-a3b-q3`) — unsloth's dynamic UD-Q3_K_XL: against Qwen's own Q8_0 it agrees more often than the Q4_K_M above (400 tokens: code 386 against 376, Italian 360 against 335), with 27% fewer bytes of experts; with the expert cache held at 2 GiB on this 32 GB machine, 19.8 tokens/s against 13.6; held whole in memory, as fast (32.0-32.2 tokens/s against 32.1-32.2) | [unsloth](https://huggingface.co/unsloth/Qwen3-30B-A3B-GGUF) | 13.8 GB | 13.8 GB | 8-16 GB |
-| **Qwen3.5-9B** — dense; its prediction block from the checkpoint ([MODELS.md](https://github.com/prabanta-dev/janas/blob/main/MODELS.md#the-fingerprints)) | [unsloth](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF) | 5.7 GB | 5.7 GB | 16 GB |
+| **Qwen3.5-9B** — dense; its prediction block from the checkpoint ([MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.10.12/MODELS.md#the-fingerprints)) | [unsloth](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF) | 5.7 GB | 5.7 GB | 16 GB |
 | **Qwen3.5-2B** — dense, small and quick; a prediction block too | [unsloth](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF) | 1.3 GB | 1.3 GB | 8 GB |
 | **Qwen3-4B** — dense, and the smallest here that answers well | [Qwen](https://huggingface.co/Qwen/Qwen3-4B-GGUF) | 2.5 GB | 2.5 GB | 8 GB |
 | **Qwen3-4B with an importance matrix** (`qwen3-4b-imatrix`) — bartowski's Q4_K_M, the same weight types and size as Qwen's: against Qwen's own Q8_0 (400 tokens) code 381 against 364, Italian 351 against 329, at the same speed | [bartowski](https://huggingface.co/bartowski/Qwen_Qwen3-4B-GGUF) | 2.5 GB | 2.5 GB | 8 GB |
@@ -28,9 +28,9 @@ Janas-LLM reads its own format, `.jns`, converted from a **Q4_K_M** GGUF (Q3_K, 
 
 Qwen3 has other dense models - 1.7B, 8B, 14B, 32B - which declare the same architecture as the 4B and so should convert and run the same way. **None of them has been tried here**, and until one is, that is a reading of the file and not a claim. (Qwen3-30B-A3B is not one of them: the number is close but it is a mixture of experts, with an architecture of its own.)
 
-Any other Q4_K_M of the same models converts and runs just as well, including the "dynamic" ones that give different tensors different types: the engine reads Q4_K, Q5_K, Q6_K and Q8_0, and refuses a file carrying anything else rather than guessing. The four above are the files the numbers in this repository were measured on, and the ones [MODELS.md](https://github.com/prabanta-dev/janas/blob/main/MODELS.md) gives fingerprints for, so that a converted file can be checked against the one measured here without downloading anything.
+Any other Q4_K_M of the same models converts and runs just as well, including the "dynamic" ones that give different tensors different types: the engine reads Q4_K, Q5_K, Q6_K and Q8_0, and refuses a file carrying anything else rather than guessing. The four above are the files the numbers in this repository were measured on, and the ones [MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.10.12/MODELS.md) gives fingerprints for, so that a converted file can be checked against the one measured here without downloading anything.
 
-All four models are published under the Apache 2.0 licence by Alibaba Cloud, and quantized into GGUF by them or by the people above. Their licence is theirs, not this project's: [MODELS.md](https://github.com/prabanta-dev/janas/blob/main/MODELS.md) says what that means if you pass a converted file on to somebody else.
+All four models are published under the Apache 2.0 licence by Alibaba Cloud, and quantized into GGUF by them or by the people above. Their licence is theirs, not this project's: [MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.10.12/MODELS.md) says what that means if you pass a converted file on to somebody else.
 
 **Download.** Nothing needs installing — one file, resumable:
 
@@ -72,7 +72,7 @@ bin/x86_64-linux/jns_check models/qwen3.6-35b-a3b.jns            # what is insid
 bin/x86_64-linux/jns_check models/qwen3.6-35b-a3b.jns --verify   # and the checksums
 ```
 
-Both steps are deterministic, so the file can be checked against the fingerprints in [MODELS.md](https://github.com/prabanta-dev/janas/blob/main/MODELS.md).
+Both steps are deterministic, so the file can be checked against the fingerprints in [MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.10.12/MODELS.md).
 
 Room needed: three copies of the model at the worst moment — the GGUF, the converted file and the one with the planes — so about 145 GB for the largest. The flat file goes as soon as the planes are written, and the GGUF can go too, though keeping it saves the download the day a new version of the converter is worth running.
 
@@ -97,7 +97,7 @@ bin/x86_64-linux/gguf2jns models/gguf/mtp-gemma-4-E4B-it.gguf \
     models/gemma-4-e4b-mtp.jns
 ```
 
-The same for E2B, the 12B (`gemma-4-12b-it-Q4_K_M.gguf`) and the 26B (`gemma-4-26B-A4B-it-UD-Q4_K_M.gguf`); the fingerprints are in [MODELS.md](https://github.com/prabanta-dev/janas/blob/main/MODELS.md#the-fingerprints). E2B's per-layer table, half of its file, is read from the file a token at a time and never loaded: E2B ran here in 1.5 GB of memory, E4B in 3.1 GB.
+The same for E2B, the 12B (`gemma-4-12b-it-Q4_K_M.gguf`) and the 26B (`gemma-4-26B-A4B-it-UD-Q4_K_M.gguf`); the fingerprints are in [MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.10.12/MODELS.md#the-fingerprints). E2B's per-layer table, half of its file, is read from the file a token at a time and never loaded: E2B ran here in 1.5 GB of memory, E4B in 3.1 GB.
 
 **And chat:**
 
@@ -110,4 +110,4 @@ The chat finds the multi-token prediction file by itself: of the `.jns` files be
 
 The first start reads the model's resident weights (a couple of GB) and then fills the expert cache in the background, while you read and type. The second reply of a session is the one that shows the machine's real speed.
 
-[INSTALL.md](https://github.com/prabanta-dev/janas/blob/main/INSTALL.md) has the details, including the other distributions and what to do when the GPU is not found.
+[INSTALL.md](https://github.com/prabanta-dev/janas/blob/v2026.10.12/INSTALL.md) has the details, including the other distributions and what to do when the GPU is not found.
