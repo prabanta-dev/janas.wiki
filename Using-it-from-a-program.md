@@ -2,7 +2,7 @@ The library is shaped for foreign-function interfaces from the start: opaque han
 
 ## From C
 
-[`include/janas/llm.h`](https://github.com/prabanta-dev/janas/blob/v2026.10.12.1/include/janas/llm.h).
+[`include/janas/llm.h`](https://github.com/prabanta-dev/janas/blob/v2026.10.13/include/janas/llm.h).
 
 ```c
 janas_llm *llm;
@@ -27,7 +27,7 @@ A program that keeps the conversation itself - an HTTP client does, and sends it
 
 ## From FreeBASIC and BASIC MODERN
 
-[`include/janas/llm.bi`](https://github.com/prabanta-dev/janas/blob/v2026.10.12.1/include/janas/llm.bi) declares the same library for FreeBASIC, and so for **BASIC MODERN**, the dialect implemented by Prabanta — the platform Janas is meant to sit inside. The same conversation as above:
+[`include/janas/llm.bi`](https://github.com/prabanta-dev/janas/blob/v2026.10.13/include/janas/llm.bi) declares the same library for FreeBASIC, and so for **BASIC MODERN**, the dialect implemented by Prabanta — the platform Janas is meant to sit inside. The same conversation as above:
 
 ```basic
 #include once "janas/llm.bi"
@@ -51,7 +51,7 @@ do
 loop
 ```
 
-[`tools/chat.bas`](https://github.com/prabanta-dev/janas/blob/v2026.10.12.1/tools/chat.bas) is a whole chat in a hundred lines, sampling and counters included:
+[`tools/chat.bas`](https://github.com/prabanta-dev/janas/blob/v2026.10.13/tools/chat.bas) is a whole chat in a hundred lines, sampling and counters included:
 
 ```sh
 fbc tools/chat.bas -i include -p bin/x86_64-linux -x janas-chat-fb
@@ -63,7 +63,7 @@ Two things to know. FreeBASIC does not tell names apart by their case, so the co
 
 ## MCP servers from a program
 
-[`include/janas/mcp.h`](https://github.com/prabanta-dev/janas/blob/v2026.10.12.1/include/janas/mcp.h) is the MCP client the chat uses, as a library of its own, `libjanas_mcp`, which needs nothing of `libjanas_llm`; [`include/janas/mcp.bi`](https://github.com/prabanta-dev/janas/blob/v2026.10.12.1/include/janas/mcp.bi) declares it for FreeBASIC. It fits the model's side of the tools: `janas_mcp_tools` gives a server's tools as the JSON `janas_llm_chat_tools` takes, the calls the model writes go to `janas_mcp_call`, and what `janas_mcp_result` returns goes back with `janas_llm_chat_send_results`.
+[`include/janas/mcp.h`](https://github.com/prabanta-dev/janas/blob/v2026.10.13/include/janas/mcp.h) is the MCP client the chat uses, as a library of its own, `libjanas_mcp`, which needs nothing of `libjanas_llm`; [`include/janas/mcp.bi`](https://github.com/prabanta-dev/janas/blob/v2026.10.13/include/janas/mcp.bi) declares it for FreeBASIC. It fits the model's side of the tools: `janas_mcp_tools` gives a server's tools as the JSON `janas_llm_chat_tools` takes, the calls the model writes go to `janas_mcp_call`, and what `janas_mcp_result` returns goes back with `janas_llm_chat_send_results`.
 
 ```c
 janas_mcp *files;
