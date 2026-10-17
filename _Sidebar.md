@@ -8,3 +8,4 @@
 - [Code completion in the editor](Code-completion-in-the-editor)
 - [Tools](Tools)
 - [Your hardware](Your-hardware)
+- [Reports from other machines](Reports-from-other-machines)
