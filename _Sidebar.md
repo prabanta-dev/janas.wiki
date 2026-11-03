@@ -8,4 +8,5 @@
 - [Code completion in the editor](Code-completion-in-the-editor)
 - [Tools](Tools)
 - [Your hardware](Your-hardware)
+- [Janas LLM in the editor and with coding agents](Janas-LLM-in-the-editor-and-with-coding-agents)
 - [Reports from other machines](Reports-from-other-machines)
