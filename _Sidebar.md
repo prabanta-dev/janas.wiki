@@ -9,4 +9,5 @@
 - [Tools](Tools)
 - [Your hardware](Your-hardware)
 - [Janas LLM in the editor and with coding agents](Janas-LLM-in-the-editor-and-with-coding-agents)
+- [How Janet responds to the learning rate](How-Janet-responds-to-the-learning-rate)
 - [Reports from other machines](Reports-from-other-machines)
