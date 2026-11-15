@@ -1,3 +1,5 @@
+Every program tried with Janas, editors and others (AnythingLLM, Obsidian, Zed), with its version and date: [compatibility.md](Programs-that-work-with-Janas).
+
 `janas-server` answers the APIs the editors' extensions and the coding agents speak - OpenAI's, Ollama's and Anthropic's ([serving.md](Serving-the-model)) - so that they work with a model of this machine, and nothing leaves it. This page says how each one tried was set up, and what it did. For the completion of code at the cursor alone, see [code completion](Code-completion-in-the-editor).
 
 The task given to each was the same, from [issue #52](https://github.com/prabanta-dev/janas/issues/52): a folder holds a small Gambas3 project (`ref/Notes`: `.project`, `.src/FMain.class`, `.src/FMain.form`, a list of notes saved in `~/.notes.txt`); read it, and write in `new/Todo` a to-do list in the same structure and style, with a Done button that removes the selected item, saved in `~/.todo.txt`. The model was Qwen3-Coder-30B-A3B-Instruct (Q4_K_M), on an Intel Core Ultra 9 185H with 30 GB of memory, 2-3 November 2026.
@@ -22,7 +24,7 @@ janas-setup serve
 
 What has been run: on Linux and under Wine, with VSCodium, Continue, llama.vscode and Cline installed from Open VSX into folders of their own, the settings written, written again, and put back to the same bytes; `serve` with Qwen3-0.6B answering Ollama's `/api/tags` and `/api/chat`, and stopping its server when stopped. VS Code's chat and Roo Code were tried with a script standing for VS Code. In VSCodium 1.135 with Continue 2.0.0, its `config.yaml` naming no model, Continue took Qwen3-0.6B from Janas's file and sent its request to Janas's server (7 November 2026). Not yet run: a model for code behind it.
 
-`--editor vscode` or `--editor vscodium` sets up that editor only, where both are installed. The extension for VS Code and VSCodium in [`editors/vscode/`](https://github.com/prabanta-dev/janas/blob/v2026.11.13/editors/vscode/README.md) does all this from the editor: it installs Janas, helps choose a model for the machine's memory, runs `janas-setup`, keeps the servers running while the editor is open, says when a new version is out and goes back to the one before if asked.
+`--editor vscode` or `--editor vscodium` sets up that editor only, where both are installed. The extension for VS Code and VSCodium in [`editors/vscode/`](https://github.com/prabanta-dev/janas/blob/v2026.11.15/editors/vscode/README.md) does all this from the editor: it installs Janas, helps choose a model for the machine's memory, runs `janas-setup`, keeps the servers running while the editor is open, says when a new version is out and goes back to the one before if asked.
 
 ## The server
 
@@ -113,4 +115,4 @@ VS Code finds local models with its Ollama provider: `/api/version`, `/api/tags`
 
 ## Your files outside the editor
 
-In the editor the agents read and write the files of the folder you open. Outside it, `janas-chat` starts [`janas-files`](https://github.com/prabanta-dev/janas/blob/v2026.11.13/src/services/files/README.md) by itself: the model lists, reads and searches your home and the folders you list, and writes, edits or makes a folder only when you say yes to each call; the private files - keys, passwords, the browsers' data - are never reached. Any MCP client can use it too. In `janas-chat` it read the Gambas3 project, explained it, and wrote the Todo project, eleven calls confirmed. Linux only for now.
+In the editor the agents read and write the files of the folder you open. Outside it, `janas-chat` starts [`janas-files`](https://github.com/prabanta-dev/janas/blob/v2026.11.15/src/services/files/README.md) by itself: the model lists, reads and searches your home and the folders you list, and writes, edits or makes a folder only when you say yes to each call; the private files - keys, passwords, the browsers' data - are never reached. Any MCP client can use it too. In `janas-chat` it read the Gambas3 project, explained it, and wrote the Todo project, eleven calls confirmed. Linux only for now.
