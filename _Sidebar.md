@@ -8,6 +8,7 @@
 - [Code completion in the editor](Code-completion-in-the-editor)
 - [Tools](Tools)
 - [Your hardware](Your-hardware)
+- [Brebus](Brebus)
 - [Programs that work with Janas](Programs-that-work-with-Janas)
 - [Janas LLM in the editor and with coding agents](Janas-LLM-in-the-editor-and-with-coding-agents)
 - [How Janas LLM runs a model larger than the memory](How-Janas-LLM-runs-a-model-larger-than-the-memory)
