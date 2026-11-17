@@ -1,4 +1,4 @@
-Brebus is Janas's app: the models of this machine, a chat with them and the server for other programs, in a window of its own. *Brebus*, in Sardinian, are the magic words of the *janas*. It is on Linux; on Windows and macOS it is not yet. In the binary package it is `./brebus`, beside `janas-chat`.
+Brebus is Janas's app: the models of this machine, a chat with them and the server for other programs, in a window of its own. *Brebus*, in Sardinian, are the magic words of the *janas*. It is on Linux and Windows; on macOS it is not yet. In the binary packages it is `./brebus` (Linux) and `brebus.exe` (Windows), beside `janas-chat`.
 
 ```sh
 bin/x86_64-linux/brebus                    # its window
@@ -8,9 +8,9 @@ bin/x86_64-linux/brebus --no-open          # neither: http://127.0.0.1:41414/
 bin/x86_64-linux/brebus --port 41500
 ```
 
-The window is WebKitGTK's (`libwebkit2gtk-4.1`, on Debian and Ubuntu the package `libwebkit2gtk-4.1-0`), loaded when Brebus starts: nothing is needed to build it, and where it is missing, or there is no display, Brebus opens its page in the browser. Links to other sites open in the browser. Brebus ends when its window is closed (or with Ctrl+C), and the model's server ends with it.
+On Linux the window is WebKitGTK's (`libwebkit2gtk-4.1`, on Debian and Ubuntu the package `libwebkit2gtk-4.1-0`), loaded when Brebus starts: nothing is needed to build it, and where it is missing, or there is no display, Brebus opens its page in the browser. On Windows it is WebView2, the engine of Edge that Windows 10 and 11 carry, through `WebView2Loader.dll` beside `brebus.exe` (Microsoft's, under its BSD licence, `LICENSE-WebView2.txt`); started from Explorer or the Start menu, Brebus asks for its folder instead of taking the program's, keeps its data in `%LOCALAPPDATA%\janas\brebus`, and starts at login, when asked, through the user's Run key. The Python sandbox is Linux's only. Links to other sites open in the browser. Brebus ends when its window is closed (or with Ctrl+C), and the model's server ends with it.
 
-Its icon is the Prabanta logo, drawn for each size and system ([src/brebus/icons](https://github.com/prabanta-dev/janas/blob/v2026.11.16/src/brebus/icons/README.md)). When the window opens, Brebus writes its icons in `~/.local/share/icons/hicolor` and, where there is none, `brebus.desktop` in `~/.local/share/applications`: the desktop's menu has Brebus, and the task bar shows its logo (on Wayland it comes from there only). `--install-desktop` writes them without opening it, and the `JANAS_MODELS` given then is kept for the menu's start.
+Its icon is the Prabanta logo, drawn for each size and system ([src/brebus/icons](https://github.com/prabanta-dev/janas/blob/v2026.11.17/src/brebus/icons/README.md)). When the window opens, Brebus writes its icons in `~/.local/share/icons/hicolor` and, where there is none, `brebus.desktop` in `~/.local/share/applications`: the desktop's menu has Brebus, and the task bar shows its logo (on Wayland it comes from there only). `--install-desktop` writes them without opening it, and the `JANAS_MODELS` given then is kept for the menu's start.
 
 ## The workspace
 
@@ -31,7 +31,7 @@ The box over the conversations searches those of every recent workspace, by thei
 
 ## Documents and tools in the chat
 
-Brebus starts, for the workspace, [`janas-docs`](https://github.com/prabanta-dev/janas/blob/v2026.11.16/src/services/docs/README.md), which indexes the workspace and the folders added to it (PDF, Word, Excel, PowerPoint, LibreOffice's, RTF, web pages, EPUB, text and Markdown), and [`janas-files`](https://github.com/prabanta-dev/janas/blob/v2026.11.16/src/services/files/README.md), which reaches the workspace to read and write and the folders added only to read, not the rest of the home.
+Brebus starts, for the workspace, [`janas-docs`](https://github.com/prabanta-dev/janas/blob/v2026.11.17/src/services/docs/README.md), which indexes the workspace and the folders added to it (PDF, Word, Excel, PowerPoint, LibreOffice's, RTF, web pages, EPUB, text and Markdown), and [`janas-files`](https://github.com/prabanta-dev/janas/blob/v2026.11.17/src/services/files/README.md), which reaches the workspace to read and write and the folders added only to read, not the rest of the home.
 
 - **Search documents** (on by default): before each question, Brebus searches the workspace's documents for it and gives the model the passages found, each with its document, as LM Studio's documents do; it works with models that cannot call tools. The passages are shown, folded, under the question.
 - **Attach** (the `+` in the field): a file of this computer by its path, or a web address. A file is copied into `sources/` or read where it is (then added to the folders read only); a copy is offered up to 100 MB. A web address is always downloaded into `sources/`. A document of up to 24,000 characters goes into the message whole; a longer one is named, for the model to search or read.
