@@ -33,7 +33,7 @@ sudo apt install build-essential git
 sudo apt install libvulkan-dev glslang-tools vulkan-tools   # optional, for the GPU
 ```
 
-Fedora, Arch, the glslang version the GPU needs (15.2 or later: Ubuntu 24.04's is older) and Intel's NPU driver are in [INSTALL.md](https://github.com/prabanta-dev/janas/blob/v2026.11.19.2/INSTALL.md#building).
+Fedora, Arch, the glslang version the GPU needs (15.2 or later: Ubuntu 24.04's is older) and Intel's NPU driver are in [INSTALL.md](https://github.com/prabanta-dev/janas/blob/v2026.11.19.3/INSTALL.md#building).
 
 **Windows** 10 (1903 or later) and 11: install [MSYS2](https://www.msys2.org) in `C:\msys64` (or anywhere, with `MSYS2_ROOT` set to its folder). Then, once, from a command prompt in Janas's folder:
 
@@ -61,4 +61,4 @@ build.bat release test      :: the same, then the tests
 
 The programs are then in `bin/x86_64-linux/` (or `bin\x86_64-windows\`): `janas-chat`, `janas-bench`, `janas-get`, `janas-server` and the others, used as in the release packages. `janas-bench`'s first line says which commit it was built from (`janas-bench 1bc6615, ...`), which is worth quoting in a report; built from a ZIP, which carries no history, it says `unknown`, and the date you downloaded it does the same job. Building again after a `git pull` (or a new ZIP) recompiles only what changed.
 
-When the build or a test fails, an issue with its output helps: [INSTALL.md](https://github.com/prabanta-dev/janas/blob/v2026.11.19.2/INSTALL.md#troubleshooting) has the usual causes.
+When the build or a test fails, an issue with its output helps: [INSTALL.md](https://github.com/prabanta-dev/janas/blob/v2026.11.19.3/INSTALL.md#troubleshooting) has the usual causes.
