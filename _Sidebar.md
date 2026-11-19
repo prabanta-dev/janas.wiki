@@ -9,6 +9,7 @@
 - [Tools](Tools)
 - [Your hardware](Your-hardware)
 - [Brebus](Brebus)
+- [Brebus beside other desktop apps for local models](Brebus-beside-other-desktop-apps-for-local-models)
 - [Programs that work with Janas](Programs-that-work-with-Janas)
 - [Janas LLM in the editor and with coding agents](Janas-LLM-in-the-editor-and-with-coding-agents)
 - [How Janas LLM runs a model larger than the memory](How-Janas-LLM-runs-a-model-larger-than-the-memory)
