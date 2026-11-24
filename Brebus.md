@@ -172,7 +172,7 @@ For a model that can reason step by step before it answers (Qwen3, Qwen3.5, Gemm
 
 ## Documents and tools
 
-For a project, Brebus starts [`janas-docs`](https://github.com/prabanta-dev/janas/blob/v2026.11.24/src/services/docs/README.md), which indexes the project and the folders added to it (PDF, Word, Excel, PowerPoint, LibreOffice's, RTF, web pages, EPUB, text and Markdown), and [`janas-files`](https://github.com/prabanta-dev/janas/blob/v2026.11.24/src/services/files/README.md), which reaches the project to read and write and the folders added only to read, not the rest of the home. *Settings* turns each of these on or off:
+For a project, Brebus starts [`janas-docs`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/src/services/docs/README.md), which indexes the project and the folders added to it (PDF, Word, Excel, PowerPoint, LibreOffice's, RTF, web pages, EPUB, text and Markdown), and [`janas-files`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/src/services/files/README.md), which reaches the project to read and write and the folders added only to read, not the rest of the home. *Settings* turns each of these on or off:
 
 - **Search documents** (on): before each question, Brebus searches the project's documents for it and gives the model the passages found, each with its document. It works with models that cannot call tools. The passages are shown, folded, under the question. The documents are searched by their words, and by their meaning too with an embedding model of yours (the first, or the one chosen in the project's settings).
 - **Tools** (on): the model may search and read the documents, list, read and search the files, and write in the project. A message may take up to seven rounds of tools; an answer asked in JSON takes none.
@@ -466,7 +466,7 @@ The page's chat goes to Brebus, which passes `/v1/...` and `/api/...` on to the 
 
 It ends when its window is closed, or with Ctrl+C: it says *Closing Brebus* while it stops the reply, the models and the services, in order, and nothing of it is left running. A model's server still running from a Brebus that did not end in order is taken up again by the next one.
 
-Its icon is the Prabanta logo, drawn for each size and system ([src/brebus/icons](https://github.com/prabanta-dev/janas/blob/v2026.11.24/src/brebus/icons/README.md)). On Linux, when the window opens, Brebus writes its icons in `~/.local/share/icons/hicolor` and, where there is none, `brebus.desktop` in `~/.local/share/applications`.
+Its icon is the Prabanta logo, drawn for each size and system ([src/brebus/icons](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/src/brebus/icons/README.md)). On Linux, when the window opens, Brebus writes its icons in `~/.local/share/icons/hicolor` and, where there is none, `brebus.desktop` in `~/.local/share/applications`.
 
 ## What has been tried
 
