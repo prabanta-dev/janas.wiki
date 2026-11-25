@@ -2,7 +2,7 @@ The library is shaped for foreign-function interfaces from the start: opaque han
 
 ## From C
 
-[`include/janas/llm.h`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/include/janas/llm.h).
+[`include/janas/llm.h`](https://github.com/prabanta-dev/janas/blob/v2026.11.25/include/janas/llm.h).
 
 ```c
 janas_llm *llm;
@@ -33,7 +33,7 @@ Speech to text has a handle of its own, apart from the chat models: `janas_llm_s
 
 ## From FreeBASIC and BASIC MODERN
 
-[`include/janas/llm.bi`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/include/janas/llm.bi) declares the same library for FreeBASIC, and so for **BASIC MODERN**, the dialect implemented by Prabanta — the platform Janas is meant to sit inside. The same conversation as above:
+[`include/janas/llm.bi`](https://github.com/prabanta-dev/janas/blob/v2026.11.25/include/janas/llm.bi) declares the same library for FreeBASIC, and so for **BASIC MODERN**, the dialect implemented by Prabanta — the platform Janas is meant to sit inside. The same conversation as above:
 
 ```basic
 #include once "janas/llm.bi"
@@ -57,7 +57,7 @@ do
 loop
 ```
 
-[`examples/fb-chat/chat.bas`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/examples/fb-chat/chat.bas) is a whole chat in a hundred lines, sampling and counters included:
+[`examples/fb-chat/chat.bas`](https://github.com/prabanta-dev/janas/blob/v2026.11.25/examples/fb-chat/chat.bas) is a whole chat in a hundred lines, sampling and counters included:
 
 ```sh
 fbc examples/fb-chat/chat.bas -i include -p bin/x86_64-linux -x janas-chat-fb
@@ -65,13 +65,13 @@ LD_LIBRARY_PATH=bin/x86_64-linux ./janas-chat-fb qwen3-next.jns
 echo "Hello! Introduce yourself." | LD_LIBRARY_PATH=bin/x86_64-linux ./janas-chat-fb qwen3-next.jns
 ```
 
-[`include/janas/janas.bi`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/include/janas/janas.bi) takes the two libraries in one include: `llm.bi`, and `mcp.bi`, the MCP client's.
+[`include/janas/janas.bi`](https://github.com/prabanta-dev/janas/blob/v2026.11.25/include/janas/janas.bi) takes the two libraries in one include: `llm.bi`, and `mcp.bi`, the MCP client's.
 
 Two things to know. FreeBASIC does not tell names apart by their case, so the constant the C header calls `JANAS_LLM_ABI_VERSION` is `JANAS_LLM_ABI` there — it would otherwise collide with the function `janas_llm_abi_version()`. And its `line input` reads the terminal, not the standard input: to work in a pipe too, `chat.bas` asks `isatty` and reads a pipe through the `CONS` device.
 
 ### With objects, in FreeBASIC
 
-[`include/janas/janas_oop.bi`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/include/janas/janas_oop.bi) builds classes on the two libraries, for FreeBASIC (BASIC MODERN keeps to `llm.bi`): `Janas.Model` and `Janas.Chat`, their options (`Janas.OpenOptions`, `Janas.ChatOptions`), a reply's counters (`Janas.ReplyStats`), a conversation kept by the program (`Janas.Conversation`), a handler that receives a reply as it is written (`Janas.ReplyHandler`, and `Janas.Printer` ready made), and an MCP server's tools (`Janas.McpServer`). The same conversation:
+[`include/janas/janas_oop.bi`](https://github.com/prabanta-dev/janas/blob/v2026.11.25/include/janas/janas_oop.bi) builds classes on the two libraries, for FreeBASIC (BASIC MODERN keeps to `llm.bi`): `Janas.Model` and `Janas.Chat`, their options (`Janas.OpenOptions`, `Janas.ChatOptions`), a reply's counters (`Janas.ReplyStats`), a conversation kept by the program (`Janas.Conversation`), a handler that receives a reply as it is written (`Janas.ReplyHandler`, and `Janas.Printer` ready made), and an MCP server's tools (`Janas.McpServer`). The same conversation:
 
 ```basic
 #include once "janas/janas_oop.bi"
@@ -87,7 +87,7 @@ if chat.Send("Hello! Introduce yourself.") then
 end if
 ```
 
-Or the reply whole, `print chat.Ask("Hello!")`, or through a handler: a type that extends `Janas.ReplyHandler` and overrides `OnPiece` (False stops the reply), `OnProgress` while a long prompt is read and `OnEnd` with the counters, which `chat.ReadReply(handler)` calls. The objects close what they hold when they go out of scope, and cannot be copied; a Chat lives on its Model, and closing the Model closes it too. Nothing raises an error: a method returns False, or an empty text, and the object says why in `ErrorCode` and `ErrorText`. The options are the library's own parameter blocks, so their fields have the C names, in any case: `options.Temperature = 0`, `options.max_reply = 400`. A Chat's conversation as it was said is in `chat.Messages()` and `chat.Message(i, role, text)` (with `MessageReasoning` and `MessageCalls`), its title in `chat.Title()`; `chat.AutoSave()`, `chat.SaveTo(path)`, `chat.RestoreFrom(path)` and `chat.ExportTo(path)` keep it in files and take it up (`Export` and `Restore` are FreeBASIC's own words). The bodies of the methods are in the same file: a program of one module includes it and is done; in a program of several, every module but one defines `JANAS_DECLARE_ONLY` before including it. [`examples/fb-chat/chat_oop.bas`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/examples/fb-chat/chat_oop.bas) is the chat of `chat.bas` with the classes.
+Or the reply whole, `print chat.Ask("Hello!")`, or through a handler: a type that extends `Janas.ReplyHandler` and overrides `OnPiece` (False stops the reply), `OnProgress` while a long prompt is read and `OnEnd` with the counters, which `chat.ReadReply(handler)` calls. The objects close what they hold when they go out of scope, and cannot be copied; a Chat lives on its Model, and closing the Model closes it too. Nothing raises an error: a method returns False, or an empty text, and the object says why in `ErrorCode` and `ErrorText`. The options are the library's own parameter blocks, so their fields have the C names, in any case: `options.Temperature = 0`, `options.max_reply = 400`. A Chat's conversation as it was said is in `chat.Messages()` and `chat.Message(i, role, text)` (with `MessageReasoning` and `MessageCalls`), its title in `chat.Title()`; `chat.AutoSave()`, `chat.SaveTo(path)`, `chat.RestoreFrom(path)` and `chat.ExportTo(path)` keep it in files and take it up (`Export` and `Restore` are FreeBASIC's own words). The bodies of the methods are in the same file: a program of one module includes it and is done; in a program of several, every module but one defines `JANAS_DECLARE_ONLY` before including it. [`examples/fb-chat/chat_oop.bas`](https://github.com/prabanta-dev/janas/blob/v2026.11.25/examples/fb-chat/chat_oop.bas) is the chat of `chat.bas` with the classes.
 
 What has been run, with FreeBASIC 1.10.1: `tests/test_fb`, among the tests `./build.sh test` runs when it finds the compiler (`FBC`, or `fbc` in the PATH): every class without a model, the fake MCP server's tools listed and called, a program of two modules, and a Model that does not compile when copied; and `tests/fb_check` on Qwen3-0.6B: the replies through the classes the same text, byte for byte, as the library's own in C, read piece by piece, whole, through a handler, after a reset and in a new chat; the conversation written down, titled, saved, taken up and exported.
 
@@ -111,11 +111,11 @@ A piece is the model's text (`reasoning` says whether it is its reasoning or its
 
 What has been run: `tests/test_node`, among the tests `./build.sh test` runs (the module without a model: its classes, its errors, engine threads started and ended), and `tests/node_check` on Qwen3-0.6B: the replies through Node the same text, byte for byte, as the library's own in C, streamed and read whole, after a reset and in a new chat; a reply stopped by leaving the loop, by a signal fired and by one aborted before; two replies asked at once; a prompt of several blocks; reasoning on and off; closing twice; a model left open when Node leaves. Speech and pictures by hand, with whisper-small and Qwen3.5-0.8B: a transcription with its words, the same text from a `Buffer`, a `Uint8Array` with an offset and an `ArrayBuffer`, chunked, stopped by a signal aborted before, two asked at once, after a close (`ECLOSED`), and a picture answered about. Both also under AddressSanitizer and ThreadSanitizer, the sanitizer's runtime preloaded into node. The module is not built for Windows yet.
 
-[`examples/node-chat`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/examples/node-chat/README.md) is a chat in TypeScript on it, server and page: the model inside the server's process, its replies streamed to the browser as they are written, the types of what goes between the two shared by both sides.
+[`examples/node-chat`](https://github.com/prabanta-dev/janas/blob/v2026.11.25/examples/node-chat/README.md) is a chat in TypeScript on it, server and page: the model inside the server's process, its replies streamed to the browser as they are written, the types of what goes between the two shared by both sides.
 
 ## MCP servers from a program
 
-[`include/janas/mcp.h`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/include/janas/mcp.h) is the MCP client the chat uses, as a library of its own, `libjanas_mcp`, which needs nothing of `libjanas_llm`; [`include/janas/mcp.bi`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/include/janas/mcp.bi) declares it for FreeBASIC. It fits the model's side of the tools: `janas_mcp_tools` gives a server's tools as the JSON `janas_llm_chat_tools` takes, the calls the model writes go to `janas_mcp_call`, and what `janas_mcp_result` returns goes back with `janas_llm_chat_send_results`.
+[`include/janas/mcp.h`](https://github.com/prabanta-dev/janas/blob/v2026.11.25/include/janas/mcp.h) is the MCP client the chat uses, as a library of its own, `libjanas_mcp`, which needs nothing of `libjanas_llm`; [`include/janas/mcp.bi`](https://github.com/prabanta-dev/janas/blob/v2026.11.25/include/janas/mcp.bi) declares it for FreeBASIC. It fits the model's side of the tools: `janas_mcp_tools` gives a server's tools as the JSON `janas_llm_chat_tools` takes, the calls the model writes go to `janas_mcp_call`, and what `janas_mcp_result` returns goes back with `janas_llm_chat_send_results`.
 
 ```c
 janas_mcp *files;

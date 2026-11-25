@@ -25,13 +25,15 @@ The window is WebView2, the engine of Edge that Windows 10 and 11 carry, through
 
 ### Linux
 
-x86-64: Ubuntu 22.04, Debian 12 and later.
+x86-64: Ubuntu 22.04, Debian 12 and later. 64-bit ARM, the same systems: [`brebus-linux-aarch64.tar.gz`](https://github.com/prabanta-dev/brebus/releases/latest/download/brebus-linux-aarch64.tar.gz), without installing as below (its programs built and tested on GitHub's ARM machines).
 
 - **The .deb**, [`brebus_amd64.deb`](https://github.com/prabanta-dev/brebus/releases/latest/download/brebus_amd64.deb): `sudo apt install ./brebus_amd64.deb`. Brebus goes in `/opt/brebus-janas`, `brebus` on the PATH and in the desktop's menu with its icon. `sudo apt remove brebus-janas` takes it all away.
 - **The .rpm**, [`brebus.x86_64.rpm`](https://github.com/prabanta-dev/brebus/releases/latest/download/brebus.x86_64.rpm), for the distributions that install .rpm packages: `sudo dnf install ./brebus.x86_64.rpm`, the same layout; `sudo dnf remove brebus-janas`.
+- **The pacman package**, [`brebus.x86_64.pkg.tar.zst`](https://github.com/prabanta-dev/brebus/releases/latest/download/brebus.x86_64.pkg.tar.zst), for Arch Linux and the systems made from it (CachyOS, EndeavourOS, Manjaro...): `sudo pacman -U ./brebus.x86_64.pkg.tar.zst`, the same layout; `sudo pacman -R brebus-janas`.
+- **The AppImage**, [`brebus-x86_64.AppImage`](https://github.com/prabanta-dev/brebus/releases/latest/download/brebus-x86_64.AppImage), one file for any distribution with the C library of Ubuntu 22.04 or later: `chmod +x brebus-x86_64.AppImage`, then start it. Nothing is installed; the first window puts Brebus in the desktop's menu, pointing at that file (move the file, and start it again from its new place). WebKitGTK is the system's, as below.
 - **Without installing**, [`brebus-linux-x86_64.tar.gz`](https://github.com/prabanta-dev/brebus/releases/latest/download/brebus-linux-x86_64.tar.gz), or Janas's [`janas-linux-x86_64.tar.gz`](https://github.com/prabanta-dev/janas/releases/latest/download/janas-linux-x86_64.tar.gz): unpack it and start `./brebus`; `./brebus --install-desktop` puts it in the desktop's menu, with its icon, for you (`~/.local/share/applications`).
 
-The window is WebKitGTK's (`libwebkit2gtk-4.1-0` on Debian and Ubuntu, `webkit2gtk4.1` with .rpm packages: the packages recommend it), loaded when Brebus starts. Where it is missing, or there is no display, Brebus opens its page in the browser. Before removing a package, turn off *Start Brebus in the background* (Settings) if you turned it on: its entry is in your home, which a package does not touch.
+The window is WebKitGTK's (`libwebkit2gtk-4.1-0` on Debian and Ubuntu, `webkit2gtk4.1` with .rpm packages, `webkit2gtk-4.1` on Arch: the packages recommend it), loaded when Brebus starts. Where it is missing, or there is no display, Brebus opens its page in the browser. Before removing a package, turn off *Start Brebus in the background* (Settings) if you turned it on: its entry is in your home, which a package does not touch.
 
 ### From the sources
 
@@ -172,7 +174,7 @@ For a model that can reason step by step before it answers (Qwen3, Qwen3.5, Gemm
 
 ## Documents and tools
 
-For a project, Brebus starts [`janas-docs`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/src/services/docs/README.md), which indexes the project and the folders added to it (PDF, Word, Excel, PowerPoint, LibreOffice's, RTF, web pages, EPUB, text and Markdown), and [`janas-files`](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/src/services/files/README.md), which reaches the project to read and write and the folders added only to read, not the rest of the home. *Settings* turns each of these on or off:
+For a project, Brebus starts [`janas-docs`](https://github.com/prabanta-dev/janas/blob/v2026.11.25/src/services/docs/README.md), which indexes the project and the folders added to it (PDF, Word, Excel, PowerPoint, LibreOffice's, RTF, web pages, EPUB, text and Markdown), and [`janas-files`](https://github.com/prabanta-dev/janas/blob/v2026.11.25/src/services/files/README.md), which reaches the project to read and write and the folders added only to read, not the rest of the home. *Settings* turns each of these on or off:
 
 - **Search documents** (on): before each question, Brebus searches the project's documents for it and gives the model the passages found, each with its document. It works with models that cannot call tools. The passages are shown, folded, under the question. The documents are searched by their words, and by their meaning too with an embedding model of yours (the first, or the one chosen in the project's settings).
 - **Tools** (on): the model may search and read the documents, list, read and search the files, and write in the project. A message may take up to seven rounds of tools; an answer asked in JSON takes none.
@@ -424,7 +426,7 @@ Started when one is running already on its port, a second `brebus` opens its win
 | The tokens of the services signed in to | `~/.local/share/janas/mcp-auth` | `%LOCALAPPDATA%\janas\mcp-auth` |
 | A project's chats and files | in the project's folder | in the project's folder |
 | Python for Run code | the system's | `%LOCALAPPDATA%\janas\python` |
-| The program | `/opt/brebus-janas` (the .deb and the .rpm), or where it was unpacked | `%LOCALAPPDATA%\Programs\Brebus` (the setup), or where it was unpacked |
+| The program | `/opt/brebus-janas` (the .deb, the .rpm and the pacman package), or where it was unpacked | `%LOCALAPPDATA%\Programs\Brebus` (the setup), or where it was unpacked |
 
 In Brebus's data folder:
 
@@ -447,7 +449,7 @@ The page also remembers, in its browser's storage, what is a matter of taste: th
 | What happens | What to do |
 |---|---|
 | Windows says *Windows protected your PC* | the setup is not signed yet: *More info*, then *Run anyway* |
-| On Linux the page opens in the browser, not in a window | WebKitGTK is missing: `sudo apt install libwebkit2gtk-4.1-0` (or `webkit2gtk4.1` with .rpm packages), then start Brebus again |
+| On Linux the page opens in the browser, not in a window | WebKitGTK is missing: `sudo apt install libwebkit2gtk-4.1-0` (`webkit2gtk4.1` with .rpm packages, `webkit2gtk-4.1` on Arch), then start Brebus again |
 | A reply ends with *no answer* | the model's server stopped: *My models* or *Server* say so; its `server.log`, in Brebus's data folder, says why |
 | A model is slow, or *needs more* in Discover | it is larger than the memory and reads its parts from the disk; a smaller one, or fewer models loaded at once (*Server*), leaves it more |
 | A long chat's answers come later and later | the context fills: *Compact now*, or a new chat; or less of it in the model's settings |
@@ -466,7 +468,7 @@ The page's chat goes to Brebus, which passes `/v1/...` and `/api/...` on to the 
 
 It ends when its window is closed, or with Ctrl+C: it says *Closing Brebus* while it stops the reply, the models and the services, in order, and nothing of it is left running. A model's server still running from a Brebus that did not end in order is taken up again by the next one.
 
-Its icon is the Prabanta logo, drawn for each size and system ([src/brebus/icons](https://github.com/prabanta-dev/janas/blob/v2026.11.24.1/src/brebus/icons/README.md)). On Linux, when the window opens, Brebus writes its icons in `~/.local/share/icons/hicolor` and, where there is none, `brebus.desktop` in `~/.local/share/applications`.
+Its icon is the Prabanta logo, drawn for each size and system ([src/brebus/icons](https://github.com/prabanta-dev/janas/blob/v2026.11.25/src/brebus/icons/README.md)). On Linux, when the window opens, Brebus writes its icons in `~/.local/share/icons/hicolor` and, where there is none, `brebus.desktop` in `~/.local/share/applications`.
 
 ## What has been tried
 
@@ -490,7 +492,7 @@ Its icon is the Prabanta logo, drawn for each size and system ([src/brebus/icons
   - a page's attempts to read Brebus, the network and the page around it, all refused;
   - with Gemma 4 E2B, a picture described and an Italian recording transcribed and summarised;
   - `brebus --background` (23 November 2026): Qwen3-0.6B, the model used last, loaded with its context of 4,096 tokens and answering other programs within two seconds, an older entry for the login rewritten, and Brebus, its model's server and its services ended together by Ctrl+C.
-- **The packages for Linux** (23 November 2026): the .deb installed in clean systems of Ubuntu 22.04 and 24.04, Debian 12 and 13, the .rpm in one that installs .rpm packages; each started, its page asked for, `janas-server` run, and removed, nothing left behind.
+- **The packages for Linux** (23 November 2026): the .deb installed in clean systems of Ubuntu 22.04 and 24.04, Debian 12 and 13, the .rpm in one that installs .rpm packages; each started, its page asked for, `janas-server` run, and removed, nothing left behind. The pacman package (25 November 2026) the same way in clean systems of Arch Linux and CachyOS, built there by `makepkg` from the release's files.
 - **`tests/test_brebus`** starts `brebus` with no model and checks:
   - its page, its API, another site's page refused;
   - the free chats at the start; projects listed, a chat moved and refused outside Brebus's projects; the search's filters;
