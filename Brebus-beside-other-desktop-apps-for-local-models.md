@@ -76,4 +76,4 @@ Read on 18 November 2026.
 - **Ollama**: <https://docs.ollama.com>, <https://ollama.com/blog/new-app>, <https://github.com/ollama/ollama/releases>
 - **AnythingLLM**: <https://docs.anythingllm.com>, <https://github.com/Mintplex-Labs/anything-llm/releases>
 - **Msty Studio**: <https://docs.msty.ai/studio>, <https://msty.ai/pricing/>, <https://msty.ai/resources/changelog/studio/>
-- **Brebus**: [Brebus's guide](Brebus), [ChangeLog](https://github.com/prabanta-dev/janas/blob/v2026.12.01/ChangeLog.md)
+- **Brebus**: [Brebus's guide](Brebus), [ChangeLog](https://github.com/prabanta-dev/janas/blob/v2026.12.04/ChangeLog.md)
