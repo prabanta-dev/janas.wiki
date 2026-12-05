@@ -3,7 +3,7 @@
 [![Platform: Linux and Windows on x86-64 and ARM64 | macOS on Apple Silicon](https://img.shields.io/badge/platform-Linux%20%26%20Windows%20x86--64%2FARM64%20%7C%20macOS%20Apple%20Silicon-lightgrey.svg)]() [![LinkedIn](https://img.shields.io/badge/LinkedIn-Maurizio%20Cammalleri-0077B5?logo=linkedin)](https://www.linkedin.com/in/maurizio-cammalleri-80a89a11/) [![Substack](https://img.shields.io/badge/Substack-Maurizio%20Cammalleri-FF6719?logo=substack)](https://cammalleri.substack.com/)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/prabanta-dev/janas/v2026.12.05/docs/img/winston.png" alt="Winston, Janas's mascot: a blue octopus with glasses reading a tablet, the icons of a book, a brain, code and the web around him" width="240">
+  <img src="https://raw.githubusercontent.com/prabanta-dev/janas/v2026.12.05.1/docs/img/winston.png" alt="Winston, Janas's mascot: a blue octopus with glasses reading a tablet, the icons of a book, a brain, code and the web around him" width="240">
 </p>
 <p align="center"><b>A family of tools for artificial intelligence, in C</b><br>with Winston, its octopus</p>
 
@@ -60,13 +60,13 @@ The model behind an HTTP API that follows OpenAI's, Ollama's and Anthropic's (Cl
 
 ### The services
 
-MCP servers of Janas's own, for `janas-chat`, Brebus and any MCP client: your documents (`janas-docs`) and files (`janas-files`), the web, Wikipedia, maps, weather, prices, flights, earthquakes, git and GitHub: [src/services](https://github.com/prabanta-dev/janas/blob/v2026.12.05/src/services/README.md). And `janas-mcp`, the model itself as tools for Claude Code and other clients: [docs/serving.md](Serving-the-model#janas-as-an-mcp-server).
+MCP servers of Janas's own, for `janas-chat`, Brebus and any MCP client: your documents (`janas-docs`) and files (`janas-files`), the web, Wikipedia, maps, weather, prices, flights, earthquakes, git and GitHub: [src/services](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/src/services/README.md). And `janas-mcp`, the model itself as tools for Claude Code and other clients: [docs/serving.md](Serving-the-model#janas-as-an-mcp-server).
 
 ### janas-nsm
 
 A research tool: a word's explication in the Natural Semantic Metalanguage, Goddard and Wierzbicka's sixty-odd semantic primes, asked of DeepNSM and counted as its paper does: [docs/tools.md](Tools#janas-nsm). DeepNSM-1B (Llama-3.2-1B with the adapter of [arXiv 2505.11764](https://arxiv.org/abs/2505.11764)) writes its answers at 57.8 tok/s on the laptop's CPU, where llama.cpp writes 37.9 to 39.8 on the same file.
 
-![Brebus, dark: a chat with Qwen3.5-9B, which made a page of a monthly budget, a doughnut chart and a table of the amounts, open beside the chat as an artifact; the side bar with the chats, a project and the pages](https://github.com/prabanta-dev/janas/blob/v2026.12.05/docs/img/brebus.png)
+![Brebus, dark: a chat with Qwen3.5-9B, which made a page of a monthly budget, a doughnut chart and a table of the amounts, open beside the chat as an artifact; the side bar with the chats, a project and the pages](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/docs/img/brebus.png)
 
 *Brebus with Qwen3.5-9B on the development laptop: asked for an HTML page with a doughnut chart of a monthly budget, the model reasoned, then wrote it (1,863 tokens at 22.6 tokens/s), and the page opens beside the chat.*
 
@@ -76,7 +76,7 @@ Janas has proved fairly stable in our use, but it has run on a limited range of 
 
 | | |
 |---|---|
-| **Stage** | Young: new versions come out several times a week. The C API and the command line still change, now mostly by additions; what changes is in [ChangeLog.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05/ChangeLog.md). The models' files will not: the `.jns` files published on Hugging Face (format version 2) will be read by every later version of Janas-LLM. |
+| **Stage** | Young: new versions come out several times a week. The C API and the command line still change, now mostly by additions; what changes is in [ChangeLog.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/ChangeLog.md). The models' files will not: the `.jns` files published on Hugging Face (format version 2) will be read by every later version of Janas-LLM. |
 | **What testers found** | On the CPU: builds that failed (#4, #22, #50), the Windows console's encoding (#44), a converted model and an MTP block that would not load (#18, #6), and once, in September, a wrong answer from Q8_0 embeddings read as another type (#1); all fixed. On the GPU, some drivers gave wrong results: on NVIDIA's Turing and AMD's Radeon 890M, fixed (#17, #46); on Intel's Arc B580 under Windows and AMD's Vega with RADV, still open (#43, #48) - `JANAS_GPU=0` keeps the GPU out, and `gpu_check` tells whether a GPU computes what the CPU does. |
 | **Hard on the machine** | The engine is deliberately hard on the machine: it fills the free memory with its expert cache and reads the disk at full speed with `O_DIRECT`. On a machine with less headroom than it reckons, the desktop can be pushed into swap and become slow or unresponsive. |
 | **Data** | It writes only in `~/.cache/janas` (what it learns about your machine, and the system messages it has read, so as not to read them again) and where you tell it to put a converted model. It does not touch the model files it reads. |
@@ -113,19 +113,19 @@ sudo pacman -S vulkan-headers glslang vulkan-tools           # the same, Arch
 <a id="tools"></a>
 <a id="helping-it-run-on-more-hardware"></a>
 
-- [INSTALL.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05/INSTALL.md) — what the build needs, how to prepare a model, and the first run
-- [ChangeLog.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05/ChangeLog.md) — what changed, newest first
-- [MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05/MODELS.md) — what a converted model's licence is, and what may be redistributed
-- [CONTRIBUTING.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05/CONTRIBUTING.md) — how to help, and why code from contributors waits for now
-- [src/services](https://github.com/prabanta-dev/janas/blob/v2026.12.05/src/services/README.md) — Janas's services, each with its page, in `janas-chat` and in other MCP clients
+- [INSTALL.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/INSTALL.md) — what the build needs, how to prepare a model, and the first run
+- [ChangeLog.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/ChangeLog.md) — what changed, newest first
+- [MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/MODELS.md) — what a converted model's licence is, and what may be redistributed
+- [CONTRIBUTING.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/CONTRIBUTING.md) — how to help, and why code from contributors waits for now
+- [src/services](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/src/services/README.md) — Janas's services, each with its page, in `janas-chat` and in other MCP clients
 - [docs/releases.md](Releases-and-the-develop-branch) — `main` is the last release, `develop` what comes next: getting develop (git or ZIP) and building it on Linux and Windows, to try a fix before its release
 - [docs/how-it-works.md](How-Janas-LLM-runs-a-model-larger-than-the-memory) — how a model larger than the memory runs: the bytes a token needs, the expert cache, reading ahead, bit planes, drafts, the three ways for a prompt
 - [docs/features.md](What-works-now) — what Janas-LLM runs today, model by model and feature by feature
 - [docs/models.md](Getting-a-model) — getting a model: `janas-get`, or a GGUF file converted, and which files were checked
 - [docs/chat.md](Using-the-chat) — `janas-chat`: its options and commands, conversations saved and taken up, the drafts, Janas's services, tools from MCP servers, a long prompt watched as it is read
 - [docs/library.md](Using-it-from-a-program) — using it from a program, in C, in FreeBASIC and BASIC MODERN, or in Node.js and TypeScript, and MCP servers from a program
-- [examples/node-chat](https://github.com/prabanta-dev/janas/blob/v2026.12.05/examples/node-chat/README.md) — a chat in TypeScript on the module for Node.js: the model inside the server's process, its replies streamed to the browser
-- [examples/fb-chat](https://github.com/prabanta-dev/janas/blob/v2026.12.05/examples/fb-chat/README.md) — a chat in FreeBASIC, procedure by procedure and with Janas's classes
+- [examples/node-chat](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/examples/node-chat/README.md) — a chat in TypeScript on the module for Node.js: the model inside the server's process, its replies streamed to the browser
+- [examples/fb-chat](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/examples/fb-chat/README.md) — a chat in FreeBASIC, procedure by procedure and with Janas's classes
 - [docs/brebus.md](Brebus) — Brebus, Janas's app, on Linux and Windows: the models of this machine, a chat in a folder of yours with its documents, tools, artifacts and Python, the server for other programs
 - [docs/serving.md](Serving-the-model) — the model as tools for Claude Code, editors and other MCP clients (`janas-mcp`), and over HTTP, an API that follows OpenAI's, Ollama's and Anthropic's (Claude Code), with a chat page to try it from a browser (`janas-server`)
 - [docs/monitor.md](The-engine-at-work) — the engine at work: a page in the browser (`janas-server --monitor`) and in the terminal (`/monitor` in `janas-chat`), and the counters for a program
@@ -136,14 +136,14 @@ sudo pacman -S vulkan-headers glslang vulkan-tools           # the same, Arch
 - [docs/hardware.md](Your-hardware) — measuring your machine with `janas-bench`, and helping it run on more hardware: the machines wanted most, the one command that tries Janas and writes a report, and what to send
 - [docs/reports.md](Reports-from-other-machines) — what testers measured on their own machines, every report ranked by model, and `janas-bench --share` to add yours
 - [docs/janet-lr-study.md](How-Janet-responds-to-the-learning-rate) — Janet, a new feed-forward block: a first comparison with SwiGLU, GeGLU and ReLU² across learning rates
-- [AUTHORS](https://github.com/prabanta-dev/janas/blob/v2026.12.05/AUTHORS) — who wrote it, and what it owes to others
-- [LICENSE](https://github.com/prabanta-dev/janas/blob/v2026.12.05/LICENSE) — GNU GPL, version 3 or later
+- [AUTHORS](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/AUTHORS) — who wrote it, and what it owes to others
+- [LICENSE](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/LICENSE) — GNU GPL, version 3 or later
 
 ## Measured performance
 
 ### Against llama.cpp
 
-On the development laptop, every model compared, 21 October 2026 - the same laptop, the same files, the same day, each engine in its best configuration. Each row names its file's quantization and who made it; each file and its SHA-256: [MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05/MODELS.md).
+On the development laptop, every model compared, 21 October 2026 - the same laptop, the same files, the same day, each engine in its best configuration. Each row names its file's quantization and who made it; each file and its SHA-256: [MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/MODELS.md).
 
 | Model | reading 1,024 tokens: Janas-LLM | how | llama.cpp | writing: Janas-LLM | how | llama.cpp |
 |---|---:|---|---:|---:|---|---:|
@@ -270,7 +270,7 @@ The long contexts, on 26 October 2026: Janas-LLM through `tests/bench_long` (`JA
 
 Qwen3-Next-80B-A3B and Qwen3-Coder-Next are larger than the laptop's memory. llama.cpp with its usual build ran out of memory as soon as the GPU took part, even with the experts left on the CPU (`-ngl 99 -ncmoe 48`): its CPU backend copies the weights into memory of its own to repack them, and the Vulkan backend copies those it leaves to the CPU into buffers the system cannot reclaim. It ran with a build without repacking (`GGML_CPU_REPACK=OFF`) and `--no-host 1 -lm mmap`, which leave the experts in the file, read through the page cache: 17.7 tok/s reading with the GPU, 3.0 writing on the CPU alone (1.8 with the GPU; its CPU backend read at 12.6). Janas-LLM ran them with no option of its own, the experts it uses most in a cache of 21 GiB and the rest read from the disk.
 
-**The drafts** are tokens guessed ahead that the model checks, all at once: the same text, sooner. They come from the model's own prediction block (the Qwen3.5 and Qwen3.6 models, Qwen3-Next) or from Gemma 4's assistant, a small drafting model of its own; the whole of it is under [`--mtp`](Using-the-chat). Measured on 10 October 2026 by `janas-bench` on a chat reply - an ordinary question in English ("explain how bread is made at home"), 64 tokens of the answer, sampled as the chat samples with one fixed seed, after a prompt of 256 tokens had warmed the expert cache, in the configuration the engine chose (on Qwen3-Next-80B-A3B 20 threads for every pass) - the reply came at 37 tok/s from Qwen3-Next-80B-A3B, 34 from Qwen3.6-35B-A3B, 26 from Gemma-4-26B-A4B, 14 from Gemma-4-12B, 24 from Qwen3.5-9B, 32 from Gemma-4-E4B, 52 from Gemma-4-E2B and 67 from Qwen3.5-2B. In the chat, on 21 October, the same question brought Qwen3-Next-80B-A3B's reply at 31-35 tok/s with the cache warm (31.4 the median of five seeds, its single tokens on the 12 threads the engine chose there) and at 16-20 tok/s as the first reply of a session, its experts still coming from the disk. What the drafts are worth depends on the text: there 74-89% of them were kept on the Qwen models and on Gemma's two larger ones, 63-72% on E2B and E4B, while on Italian prose Qwen3.5-2B kept about a third and gained next to nothing; and one round of 64 tokens is noisy, a tenth either way. Qwen3-30B-A3B and the dense Qwen3 have no such block (Qwen3-4B can take Qwen3-0.6B as its draft, `--draft`); the dense Qwen3.5 have one in their original checkpoint, which `hf2jns_mtp` converts ([MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05/MODELS.md#the-fingerprints)).
+**The drafts** are tokens guessed ahead that the model checks, all at once: the same text, sooner. They come from the model's own prediction block (the Qwen3.5 and Qwen3.6 models, Qwen3-Next) or from Gemma 4's assistant, a small drafting model of its own; the whole of it is under [`--mtp`](Using-the-chat). Measured on 10 October 2026 by `janas-bench` on a chat reply - an ordinary question in English ("explain how bread is made at home"), 64 tokens of the answer, sampled as the chat samples with one fixed seed, after a prompt of 256 tokens had warmed the expert cache, in the configuration the engine chose (on Qwen3-Next-80B-A3B 20 threads for every pass) - the reply came at 37 tok/s from Qwen3-Next-80B-A3B, 34 from Qwen3.6-35B-A3B, 26 from Gemma-4-26B-A4B, 14 from Gemma-4-12B, 24 from Qwen3.5-9B, 32 from Gemma-4-E4B, 52 from Gemma-4-E2B and 67 from Qwen3.5-2B. In the chat, on 21 October, the same question brought Qwen3-Next-80B-A3B's reply at 31-35 tok/s with the cache warm (31.4 the median of five seeds, its single tokens on the 12 threads the engine chose there) and at 16-20 tok/s as the first reply of a session, its experts still coming from the disk. What the drafts are worth depends on the text: there 74-89% of them were kept on the Qwen models and on Gemma's two larger ones, 63-72% on E2B and E4B, while on Italian prose Qwen3.5-2B kept about a third and gained next to nothing; and one round of 64 tokens is noisy, a tenth either way. Qwen3-30B-A3B and the dense Qwen3 have no such block (Qwen3-4B can take Qwen3-0.6B as its draft, `--draft`); the dense Qwen3.5 have one in their original checkpoint, which `hf2jns_mtp` converts ([MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/MODELS.md#the-fingerprints)).
 
 **The threads.** On the first passes of each kind the engine tries every core, one thread per performance core and the performance cores' threads, and keeps the fastest; since December 2026 it does so on passes of its own when the model is calibrated, and keeps its choice until asked to calibrate again. Here, on 21 October 2026, it settled on all 20 usable threads for a reply's tokens on 12 of the 17 files and on the performance cores' 12 on the other five, and on 6 to 20 threads for a prompt, beside the GPU or the NPU; on an i9-14900HX every thread replied at less than half the speed of the performance cores' 16.
 
@@ -282,7 +282,7 @@ Janas is designed and written by **Maurizio "camauri" Cammalleri** ([LinkedIn](h
 
 It stands on the work of others, and says so:
 
-- **The models** it runs are their authors': Qwen3, Qwen3.5, Qwen3.6 and Qwen3-Next by the Qwen team of Alibaba Cloud, Gemma 4 by Google, Nemotron 3.5 Bolt by NVIDIA (under the OpenMDW-1.1), DeepSeek-V4-Flash by DeepSeek (MIT), Llama 3.2 by Meta (under the Llama 3.2 Community License); DeepNSM's adapter by the authors of [arXiv 2505.11764](https://arxiv.org/abs/2505.11764) (CC BY-NC-SA: research, not commercial use); the GGUF quantizations by Qwen, bartowski and unsloth ([MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05/MODELS.md) has every source).
+- **The models** it runs are their authors': Qwen3, Qwen3.5, Qwen3.6 and Qwen3-Next by the Qwen team of Alibaba Cloud, Gemma 4 by Google, Nemotron 3.5 Bolt by NVIDIA (under the OpenMDW-1.1), DeepSeek-V4-Flash by DeepSeek (MIT), Llama 3.2 by Meta (under the Llama 3.2 Community License); DeepNSM's adapter by the authors of [arXiv 2505.11764](https://arxiv.org/abs/2505.11764) (CC BY-NC-SA: research, not commercial use); the GGUF quantizations by Qwen, bartowski and unsloth ([MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/MODELS.md) has every source).
 - **llama.cpp and ggml** are the reference the engine is checked against (logits, tokens, speed); none of their code is in Janas. The one thing taken from ggml is data that defines a format: the IQ3_S grid, in `src/llm/iq3s_grid.h`, under ggml's MIT licence.
 - **The Unicode Character Database** gives the tokenizer its tables (`tools/gen_unicode`), and **OpenAI's OpenAPI specification** gives `janas-server` its route table (`tools/openapi_routes`).
 - **GNU libmicrohttpd, yyjson and Mbed TLS** are compiled into the programs named below.
@@ -300,12 +300,12 @@ It stands on the work of others, and says so:
 
 Copyright © 2026 Maurizio "camauri" Cammalleri.
 
-Janas is free software under the **GNU General Public License, version 3 or later** — see [LICENSE](https://github.com/prabanta-dev/janas/blob/v2026.12.05/LICENSE). Every source file carries its SPDX line.
+Janas is free software under the **GNU General Public License, version 3 or later** — see [LICENSE](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/LICENSE). Every source file carries its SPDX line.
 
-`janas-server`, and only it, has two libraries of others compiled in, their sources unchanged in [`src/third_party/`](https://github.com/prabanta-dev/janas/blob/v2026.12.05/src/third_party) with their licences and where they came from: **GNU libmicrohttpd** 1.0.10 (LGPL 2.1 or later, or the eCos licence without HTTPS, as it is built here) and **yyjson** 0.13.0 (MIT). `libjanas_mcp`, and the programs with it, have **Mbed TLS** 4.2.0 with TF-PSA-Crypto (Apache-2.0 or GPL-2.0-or-later), for `https://` MCP servers. `libjanas_llm` has none.
+`janas-server`, and only it, has two libraries of others compiled in, their sources unchanged in [`src/third_party/`](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/src/third_party) with their licences and where they came from: **GNU libmicrohttpd** 1.0.10 (LGPL 2.1 or later, or the eCos licence without HTTPS, as it is built here) and **yyjson** 0.13.0 (MIT). `libjanas_mcp`, and the programs with it, have **Mbed TLS** 4.2.0 with TF-PSA-Crypto (Apache-2.0 or GPL-2.0-or-later), for `https://` MCP servers. `libjanas_llm` has none.
 
-**The models are not covered by it.** A converted `.jns` file is a derivative of the model, not of Janas, and keeps the licence its authors gave it; [MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05/MODELS.md) says what this project will and will not redistribute, and what to check before you pass a converted model on.
+**The models are not covered by it.** A converted `.jns` file is a derivative of the model, not of Janas, and keeps the licence its authors gave it; [MODELS.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/MODELS.md) says what this project will and will not redistribute, and what to check before you pass a converted model on.
 
 ## Contributing
 
-[CONTRIBUTING.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05/CONTRIBUTING.md). The short version: a measurement from a machine nobody here owns is worth more than most patches, and code from contributors cannot be merged until the non-profit foundation that will hold Janas's copyright is set up.
+[CONTRIBUTING.md](https://github.com/prabanta-dev/janas/blob/v2026.12.05.1/CONTRIBUTING.md). The short version: a measurement from a machine nobody here owns is worth more than most patches, and code from contributors cannot be merged until the non-profit foundation that will hold Janas's copyright is set up.
